@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brisca - Juego de Cartas</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <!-- Página inicial -->
+    <div id="start-screen" class="screen">
+        <div class="start-container">
+            <h1>BRISCA</h1>
+            <p>Juego de cartas tradicional español</p>
+            <button id="start-game-btn" class="btn-primary">Comenzar Juego</button>
+            <div class="rules">
+                <h3>Reglas básicas:</h3>
+                <ul>
+                    <li>Cada jugador tiene 5 cartas</li>
+                    <li>Hay una carta inicial que marca el palo que manda</li>
+                    <li>Valores: As(1)=11pts, 3=10pts, Rey(12)=4pts, Caballo(11)=3pts, Sota(10)=2pts</li>
+                    <li>Rey + Caballo del mismo palo = 20pts (40pts si es del palo que manda)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de juego -->
+    <div id="game-screen" class="screen hidden">
+        <div class="game-container">
+            <!-- Área superior - Cartas de la IA -->
+            <div class="ai-area">
+                <div class="score-display">
+                    <span>IA: <span id="ai-score">0</span> pts</span>
+                </div>
+                <div id="ai-hand" class="hand ai-hand">
+                    <!-- Cartas de la IA (boca abajo) -->
+                </div>
+            </div>
+
+            <!-- Área central - Mesa de juego -->
+            <div class="game-table">
+                <div class="table-center">
+                    <!-- Carta inicial (palo que manda) -->
+                    <div class="trump-area">
+                        <div id="trump-card" class="card-slot">
+                            <span>Carta Inicial</span>
+                        </div>
+                        <div class="trump-info">
+                            <span id="trump-suit">Palo que manda</span>
+                        </div>
+                    </div>
+
+                    <!-- Cartas jugadas -->
+                    <div class="played-cards">
+                        <div id="ai-played-card" class="card-slot played-card">
+                            <span>IA</span>
+                        </div>
+                        <div id="player-played-card" class="card-slot played-card">
+                            <span>Jugador</span>
+                        </div>
+                    </div>
+
+                    <!-- Mazo -->
+                    <div class="deck-area">
+                        <div id="deck" class="card-slot deck">
+                            <img src="assets/CardSlot.png" alt="Mazo de cartas" style="width: 100%; height: 100%; border-radius: 8px; object-fit: cover;">
+                        </div>
+                        <div class="deck-count">
+                            <span id="deck-count">40</span> cartas
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Área inferior - Cartas del jugador -->
+            <div class="player-area">
+                <div class="score-display">
+                    <span>Jugador: <span id="player-score">0</span> pts</span>
+                </div>
+                <div id="player-hand" class="hand player-hand">
+                    <!-- Cartas del jugador -->
+                </div>
+                <div class="game-controls">
+                    <button id="exchange-btn" class="btn-secondary" disabled>Intercambiar 7</button>
+                    <button id="new-game-btn" class="btn-secondary">Nueva Partida</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mensajes del juego -->
+        <div id="game-message" class="game-message hidden">
+            <div class="message-content">
+                <p id="message-text"></p>
+                <button id="continue-btn" class="btn-primary">Continuar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+</body>
+</html>

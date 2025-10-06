@@ -28,10 +28,14 @@ class BriscaGame {
         this.currentTurn = 'player'; // 'player' o 'ai'
         this.playedCards = { player: null, ai: null };
         this.gamePhase = 'playing'; // 'playing' o 'finished'
+        this.firstToPlay = 'player'; // Quien juega primero en la mano
         
         this.initializeElements();
         this.bindEvents();
         this.showStartScreen();
+        
+        // Inicializar animaciones
+        this.startAnimation = new StartAnimation(this);
     }
     
     initializeElements() {
@@ -115,12 +119,28 @@ class BriscaGame {
         this.playerScore = 0;
         this.aiScore = 0;
         this.currentTurn = 'player';
+        this.firstToPlay = 'player';
         this.playedCards = { player: null, ai: null };
         this.gamePhase = 'playing';
         
         this.showGameScreen();
-        this.updateDisplay();
-        this.checkExchangeButton();
+        
+        // Usar animación en lugar de updateDisplay inmediato
+this.startAnimation.animateGameStart().then(() => {
+    // If AI needs to play first, make them play
+    if (this.firstToPlay === 'ai') {
+        setTimeout(() => {
+            this.aiPlayCard();
+        }, 1000);
+    }
+});
+        
+        // Si la IA debe jugar primero, que juegue
+        if (this.firstToPlay === 'ai') {
+            setTimeout(() => {
+                this.aiPlayCard();
+            }, 1000);
+        }
     }
     
     updateDisplay() {
@@ -136,7 +156,14 @@ class BriscaGame {
         this.playerHandEl.innerHTML = '';
         this.playerHand.forEach((card, index) => {
             const cardEl = this.createCardElement(card, true);
-            cardEl.addEventListener('click', () => this.playCard(index));
+            // Solo permitir hacer clic si es el turno del jugador
+            if (this.currentTurn === 'player') {
+                cardEl.addEventListener('click', () => this.playCard(index));
+                cardEl.style.cursor = 'pointer';
+            } else {
+                cardEl.style.cursor = 'not-allowed';
+                cardEl.style.opacity = '0.7';
+            }
             this.playerHandEl.appendChild(cardEl);
         });
         
@@ -221,36 +248,53 @@ class BriscaGame {
     }
     
     playCard(cardIndex) {
-        if (this.currentTurn !== 'player' || this.playedCards.player) return;
+        if (this.currentTurn !== 'player') return;
         
         const card = this.playerHand.splice(cardIndex, 1)[0];
         this.playedCards.player = card;
+        this.currentTurn = 'ai';
         this.updateDisplay();
         
-        // Turno de la IA
-        setTimeout(() => {
-            this.aiPlayCard();
-        }, 1000);
+        // Si ambos han jugado, resolver la mano
+        if (this.playedCards.ai) {
+            setTimeout(() => {
+                this.resolveHand();
+            }, 1500);
+        } else {
+            // Si la IA aún no ha jugado, que juegue
+            setTimeout(() => {
+                this.aiPlayCard();
+            }, 1000);
+        }
     }
     
     aiPlayCard() {
-        if (this.aiHand.length === 0) return;
+        if (this.aiHand.length === 0 || this.currentTurn !== 'ai') return;
         
         // IA simple: juega una carta aleatoria
         const randomIndex = Math.floor(Math.random() * this.aiHand.length);
         const card = this.aiHand.splice(randomIndex, 1)[0];
         this.playedCards.ai = card;
+        this.currentTurn = 'player';
         this.updateDisplay();
         
-        // Resolver la mano
-        setTimeout(() => {
-            this.resolveHand();
-        }, 1500);
+        // Si ambos han jugado, resolver la mano
+        if (this.playedCards.player) {
+            setTimeout(() => {
+                this.resolveHand();
+            }, 1500);
+        }
     }
     
     resolveHand() {
         const playerCard = this.playedCards.player;
         const aiCard = this.playedCards.ai;
+        
+        // Verificar que ambas cartas existen
+        if (!playerCard || !aiCard) {
+            console.error('Error: Una de las cartas es null', { playerCard, aiCard });
+            return;
+        }
         
         let winner = this.determineWinner(playerCard, aiCard);
         let points = this.cardValues[playerCard.number] + this.cardValues[aiCard.number];
@@ -259,9 +303,21 @@ class BriscaGame {
         const playerBrisca = this.checkBrisca(this.playerHand, playerCard);
         const aiBrisca = this.checkBrisca(this.aiHand, aiCard);
         
+        // Primero mostrar el resultado de la jugada
+        this.continueAfterBrisca(winner, points, playerBrisca, aiBrisca);
+        
+        // Después mostrar notificación si alguien tiene una pareja mágica
+        if (playerBrisca > 0 || aiBrisca > 0) {
+            setTimeout(() => {
+                this.showMessage("Somebody has a magic couple 👀");
+            }, 2000); // Mostrar después de que se vea el resultado de la jugada
+        }
+    }
+    
+    continueAfterBrisca(winner, points, playerBrisca, aiBrisca) {
+        // Añadir puntos de brisca
         if (playerBrisca > 0) {
             this.playerScore += playerBrisca;
-            this.showMessage(`¡Brisca! +${playerBrisca} puntos`);
         }
         
         if (aiBrisca > 0) {
@@ -270,10 +326,12 @@ class BriscaGame {
         
         if (winner === 'player') {
             this.playerScore += points;
+            this.firstToPlay = 'player';
             this.currentTurn = 'player';
             this.showMessage(`Ganas la mano (+${points} puntos)`);
         } else {
             this.aiScore += points;
+            this.firstToPlay = 'ai';
             this.currentTurn = 'ai';
             this.showMessage(`La IA gana la mano (+${points} puntos)`);
         }
@@ -311,11 +369,20 @@ class BriscaGame {
     }
     
     determineWinner(playerCard, aiCard) {
+        // Verificar que las cartas no son null
+        if (!playerCard || !aiCard) {
+            console.error('Error en determineWinner: carta null', { playerCard, aiCard });
+            return 'player'; // Valor por defecto
+        }
+        
+        const playerIsTrump = playerCard.suit === this.trumpSuit;
+        const aiIsTrump = aiCard.suit === this.trumpSuit;
+        
         // Si una carta es del palo de triunfo y la otra no
-        if (playerCard.suit === this.trumpSuit && aiCard.suit !== this.trumpSuit) {
+        if (playerIsTrump && !aiIsTrump) {
             return 'player';
         }
-        if (aiCard.suit === this.trumpSuit && playerCard.suit !== this.trumpSuit) {
+        if (aiIsTrump && !playerIsTrump) {
             return 'ai';
         }
         
@@ -326,8 +393,18 @@ class BriscaGame {
             return playerValue > aiValue ? 'player' : 'ai';
         }
         
-        // Si son de palos diferentes y ninguna es triunfo, gana quien jugó primero
-        return this.currentTurn === 'player' ? 'player' : 'ai';
+        // Si son de palos diferentes y ninguna es triunfo, gana la carta con más puntos
+        const playerPoints = this.cardValues[playerCard.number];
+        const aiPoints = this.cardValues[aiCard.number];
+        
+        if (playerPoints > aiPoints) {
+            return 'player';
+        } else if (aiPoints > playerPoints) {
+            return 'ai';
+        } else {
+            // Si tienen los mismos puntos, gana quien jugó primero
+            return this.firstToPlay;
+        }
     }
     
     getCardPower(card) {

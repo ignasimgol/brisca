@@ -10,6 +10,18 @@
     <!-- Página inicial -->
     <div id="start-screen" class="screen">
         <div class="start-container">
+            <!-- Cartas decorativas -->
+            <div class="intro-cards">
+                <div class="intro-card">
+                    <img src="assets/one-gold.png" alt="As de Oros">
+                </div>
+                <div class="intro-card">
+                    <img src="assets/twelve-swords.png" alt="Rey de Espadas">
+                </div>
+                <div class="intro-card">
+                    <img src="assets/three-cups.png" alt="Tres de Copas">
+                </div>
+            </div>
             <h1>LA BRISCA DE LA ABUELA</h1>
             <p>Juego de cartas tradicional español</p>
             <button id="start-game-btn" class="btn-primary">Comenzar Juego</button>
@@ -27,63 +39,82 @@
 
     <!-- Pantalla de juego -->
     <div id="game-screen" class="screen hidden">
-        <div class="game-container">
-            <!-- Área superior - Cartas de la IA -->
-            <div class="ai-area">
-                <div class="score-display">
-                    <span>IA: <span id="ai-score">0</span> pts</span>
-                </div>
-                <div id="ai-hand" class="hand ai-hand">
-                    <!-- Cartas de la IA (boca abajo) -->
-                </div>
-            </div>
-
-            <!-- Área central - Mesa de juego -->
-            <div class="game-table">
-                <div class="table-center">
-                    <!-- Carta inicial (palo que manda) -->
-                    <div class="trump-area">
-                        <div id="trump-card" class="card-slot">
-                            <span>Carta Inicial</span>
+        <div class="game-layout">
+            <!-- Contenedor de puntuaciones (izquierda) -->
+            <div class="score-container">
+                <div class="score-section">
+                    <h3>SCORE</h3>
+                    <div class="score-display">
+                        <div class="player-score">
+                            <span class="score-label">Jugador</span>
+                            <span class="score-value" id="player-score">0</span>
                         </div>
-                        <div class="trump-info">
-                            <span id="trump-suit">Palo que manda</span>
-                        </div>
-                    </div>
-
-                    <!-- Cartas jugadas -->
-                    <div class="played-cards">
-                        <div id="ai-played-card" class="card-slot played-card">
-                            <span>IA</span>
-                        </div>
-                        <div id="player-played-card" class="card-slot played-card">
-                            <span>Jugador</span>
-                        </div>
-                    </div>
-
-                    <!-- Mazo -->
-                    <div class="deck-area">
-                        <div id="deck" class="card-slot deck">
-                            <img src="assets/CardSlot.png" alt="Mazo de cartas" style="width: 100%; height: 100%; border-radius: 8px; object-fit: cover;">
-                        </div>
-                        <div class="deck-count">
-                            <span id="deck-count">40</span> cartas
+                        <div class="ai-score">
+                            <span class="score-label">IA</span>
+                            <span class="score-value" id="ai-score">0</span>
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <!-- Área inferior - Cartas del jugador -->
-            <div class="player-area">
-                <div class="score-display">
-                    <span>Jugador: <span id="player-score">0</span> pts</span>
-                </div>
-                <div id="player-hand" class="hand player-hand">
-                    <!-- Cartas del jugador -->
-                </div>
+                
+                <!-- Controles del juego -->
                 <div class="game-controls">
                     <button id="exchange-btn" class="btn-secondary" disabled>Intercambiar 7</button>
                     <button id="new-game-btn" class="btn-secondary">Nueva Partida</button>
+                </div>
+            </div>
+
+            <!-- Contenedor del juego (derecha) -->
+            <div class="game-container">
+                <div class="game-content">
+            
+                    <!-- Área superior - Cartas de la IA -->
+                    <div class="ai-area">
+                        <div id="ai-hand" class="hand ai-hand">
+                            <!-- Cartas de la IA (boca abajo) -->
+                        </div>
+                    </div>
+
+                    <!-- Área central - Mesa de juego -->
+                    <div class="game-table">
+                        <div class="table-center">
+                            <!-- Carta inicial (palo que manda) -->
+                            <div class="trump-area">
+                                <div id="trump-card" class="card-slot">
+                                    <span>Carta Inicial</span>
+                                </div>
+                                <div class="trump-info">
+                                    <span id="trump-suit">Palo que manda</span>
+                                </div>
+                            </div>
+
+                            <!-- Cartas jugadas -->
+                            <div class="played-cards">
+                                <div id="ai-played-card" class="card-slot played-card">
+                                    <span>IA</span>
+                                </div>
+                                <div id="player-played-card" class="card-slot played-card">
+                                    <span>Jugador</span>
+                                </div>
+                            </div>
+
+                            <!-- Mazo -->
+                            <div class="deck-area">
+                                <div id="deck" class="card-slot deck">
+                                    <img src="assets/CardSlot.png" alt="Mazo de cartas" style="width: 100%; height: 100%; border-radius: 8px; object-fit: cover;">
+                                </div>
+                                <div class="deck-count">
+                                    <span id="deck-count">40</span> cartas
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Área inferior - Cartas del jugador -->
+                    <div class="player-area">
+                        <div id="player-hand" class="hand player-hand">
+                            <!-- Cartas del jugador -->
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -97,7 +128,7 @@
         </div>
     </div>
 
-    <script src="scripts/start-animation.js"></script>
+    <script src="scripts/time.js"></script>
     <script src="scripts/main.js"></script>
 </body>
 </html>

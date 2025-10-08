@@ -34,8 +34,8 @@ class BriscaGame {
         this.bindEvents();
         this.showStartScreen();
         
-        // Inicializar animaciones
-        this.startAnimation = new StartAnimation(this);
+        // Inicializar animaciones y temporizador
+        this.gameTimer = new GameTimer(this);
     }
     
     initializeElements() {
@@ -124,22 +124,16 @@ class BriscaGame {
         this.gamePhase = 'playing';
         
         this.showGameScreen();
-        
-        // Usar animación en lugar de updateDisplay inmediato
-this.startAnimation.animateGameStart().then(() => {
-    // If AI needs to play first, make them play
-    if (this.firstToPlay === 'ai') {
-        setTimeout(() => {
-            this.aiPlayCard();
-        }, 1000);
-    }
-});
+        this.updateDisplay();
         
         // Si la IA debe jugar primero, que juegue
         if (this.firstToPlay === 'ai') {
             setTimeout(() => {
                 this.aiPlayCard();
             }, 1000);
+        } else {
+            // Si es turno del jugador, iniciar el temporizador
+            this.gameTimer.startTimer();
         }
     }
     
@@ -250,6 +244,9 @@ this.startAnimation.animateGameStart().then(() => {
     playCard(cardIndex) {
         if (this.currentTurn !== 'player') return;
         
+        // Detener el temporizador
+        this.gameTimer.stopTimer();
+        
         const card = this.playerHand.splice(cardIndex, 1)[0];
         this.playedCards.player = card;
         this.currentTurn = 'ai';
@@ -316,12 +313,12 @@ this.startAnimation.animateGameStart().then(() => {
     
     continueAfterBrisca(winner, points, playerBrisca, aiBrisca) {
         // Añadir puntos de brisca
-        if (playerBrisca > 0) {
-            this.playerScore += playerBrisca;
+        if (playerBrisca.points > 0) {
+            this.playerScore += playerBrisca.points;
         }
         
-        if (aiBrisca > 0) {
-            this.aiScore += aiBrisca;
+        if (aiBrisca.points > 0) {
+            this.aiScore += aiBrisca.points;
         }
         
         if (winner === 'player') {
@@ -425,7 +422,8 @@ this.startAnimation.animateGameStart().then(() => {
         let briscaPoints = 0;
         for (let suit in suits) {
             if (suits[suit].includes(12) && suits[suit].includes(11)) {
-                briscaPoints += suit === this.trumpSuit ? 40 : 20;
+                // 25 puntos si es del palo de triunfo, 5 puntos si es de cualquier otro palo
+                briscaPoints += suit === this.trumpSuit ? 25 : 5;
             }
         }
         
@@ -484,6 +482,9 @@ this.startAnimation.animateGameStart().then(() => {
         
         if (this.gamePhase === 'finished') {
             this.showStartScreen();
+        } else if (this.currentTurn === 'player' && !this.playedCards.player) {
+            // Iniciar temporizador cuando sea turno del jugador
+            this.gameTimer.startTimer();
         } else if (this.currentTurn === 'ai' && !this.playedCards.ai) {
             // Si es turno de la IA y no ha jugado, que juegue
             setTimeout(() => {

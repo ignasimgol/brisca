@@ -212,8 +212,15 @@ class BriscaGame {
         if (this.gameState.gamePhase === 'finished') {
             this.uiManager.showStartScreen();
         } else if (this.gameState.gamePhase === 'round_complete') {
-            // Stay in game screen, waiting for next round or tournament reset
-            return;
+            // Reset game phase to allow normal game flow
+            this.gameState.gamePhase = 'playing';
+            
+            // If it's AI's turn and no card has been played, let AI play
+            if (this.gameState.currentTurn === 'ai' && !this.gameState.playedCards.ai) {
+                setTimeout(() => {
+                    this.aiPlayCard();
+                }, 500);
+            }
         } else if (this.gameState.currentTurn === 'ai' && !this.gameState.playedCards.ai) {
             setTimeout(() => {
                 this.aiPlayCard();

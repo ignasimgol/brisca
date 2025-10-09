@@ -1,0 +1,152 @@
+/**
+ * Game UI - Game-specific interface elements (scores, rounds, table)
+ */
+
+/* Score section */
+.score-section h3 {
+    font-size: var(--font-size-4xl);
+    font-weight: bold;
+    color: var(--white);
+    text-align: center;
+    margin-bottom: var(--spacing-xxl);
+    letter-spacing: 1px;
+}
+
+.score-display {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    flex: 1;
+    justify-content: center;
+}
+
+.player-score, .ai-score {
+    background: rgba(255, 255, 255, 0.7);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    text-align: center;
+    border: 1px solid var(--gray-light);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.score-label {
+    display: block;
+    font-size: var(--font-size-base);
+    color: var(--white);
+    margin-bottom: var(--radius-sm);
+    font-weight: bold;
+}
+
+.score-value {
+    display: block;
+    font-size: var(--font-size-5xl);
+    color: var(--white);
+    font-weight: bold;
+}
+
+/* Round section */
+.round-section {
+    margin: var(--spacing-lg) 0;
+}
+
+.round-info {
+    background: rgba(255, 215, 0, 0.9);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    text-align: center;
+    border: 2px solid var(--accent-gold);
+    box-shadow: var(--shadow-md);
+}
+
+.round-display {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.round-number {
+    font-size: var(--font-size-xl);
+    font-weight: bold;
+    color: var(--dark-green);
+}
+
+.round-target {
+    font-size: var(--font-size-base);
+    color: var(--dark-green);
+    font-weight: 600;
+}
+
+/* Game controls */
+.game-controls {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.game-controls .btn-secondary {
+    width: 100%;
+    margin: 0;
+    padding: 12px;
+    font-size: 0.9rem;
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--gray-dark);
+    border: 1px solid #999;
+    border-radius: var(--radius-sm);
+    transition: var(--transition-fast);
+}
+
+.game-controls .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-1px);
+}
+
+.game-controls .btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Trump area */
+.trump-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.trump-info {
+    font-weight: bold;
+    color: var(--white);
+    text-align: center;
+}
+
+/* Played cards */
+.played-cards {
+    display: flex;
+    gap: var(--spacing-lg);
+    justify-content: center;
+    align-items: center;
+}
+
+/* Deck area */
+.deck-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.deck {
+    background-image: url('../assets/CardSlot.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: var(--radius-sm);
+    color: transparent;
+    font-weight: bold;
+}
+
+.deck-count {
+    font-size: 0.9rem;
+    color: var(--white);
+}

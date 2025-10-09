@@ -1,0 +1,81 @@
+/**
+ * Layout styles - Main game layout and screen structure
+ */
+
+/* Main game layout */
+.game-layout {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    background: var(--primary-green);
+    padding: var(--spacing-lg);
+    gap: var(--spacing-lg);
+}
+
+/* Score container (left sidebar) */
+.score-container {
+    width: 250px;
+    background: var(--dark-green);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl) var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow-lg);
+    border: 2px solid var(--black);
+}
+
+/* Game container (main area) */
+.game-container {
+    flex: 1;
+    background: var(--dark-green);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-lg);
+    border: 2px solid var(--black);
+    overflow: hidden;
+}
+
+.game-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-lg);
+}
+
+.game-content h2 {
+    font-size: var(--font-size-4xl);
+    font-weight: bold;
+    color: var(--white);
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    letter-spacing: 1px;
+}
+
+/* Game areas */
+.ai-area, .player-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.game-table {
+    flex: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.table-center {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: 1fr;
+    gap: var(--spacing-xxl);
+    align-items: center;
+    width: 100%;
+    max-width: 800px;
+}

@@ -8,18 +8,21 @@ class BriscaGame {
         this.uiManager = new UIManager();
         this.gameLogic = new GameLogic();
         this.aiPlayer = new AIPlayer();
+        this.roundsManager = new RoundsManager();
         
         // Bind events
         this.bindEvents();
         this.uiManager.showStartScreen();
     }
-    
+
     bindEvents() {
         this.uiManager.bindEvents({
             onStartGame: () => this.startNewGame(),
             onNewGame: () => this.startNewGame(),
             onExchangeSeven: () => this.exchangeSeven(),
-            onContinue: () => this.hideMessage()
+            onContinue: () => this.hideMessage(),
+            onNextRound: () => this.startNextRound(),
+            onResetTournament: () => this.resetTournament()
         });
     }
     
@@ -39,7 +42,7 @@ class BriscaGame {
             }, 1000);
         }
     }
-    
+
     updateDisplay() {
         this.uiManager.updatePlayerHand(
             this.gameState.playerHand, 
@@ -51,9 +54,10 @@ class BriscaGame {
         this.uiManager.updateTrumpCard(this.gameState.trumpCard);
         this.uiManager.updateDeckCount(this.gameState.deck.size());
         this.uiManager.updatePlayedCards(this.gameState.playedCards);
+        this.uiManager.updateRoundInfo(this.roundsManager.getTournamentStatus());
         this.updateExchangeButton();
     }
-    
+
     playCard(cardIndex) {
         if (this.gameState.currentTurn !== 'player') return;
         
@@ -72,7 +76,7 @@ class BriscaGame {
             }, 1000);
         }
     }
-    
+
     aiPlayCard() {
         if (this.gameState.aiHand.length === 0 || this.gameState.currentTurn !== 'ai') return;
         
@@ -92,7 +96,7 @@ class BriscaGame {
             }, 1500);
         }
     }
-    
+
     resolveHand() {
         const playerCard = this.gameState.playedCards.player;
         const aiCard = this.gameState.playedCards.ai;
@@ -123,7 +127,7 @@ class BriscaGame {
             }, 2000);
         }
     }
-    
+
     continueAfterBrisca(winner, points, playerBrisca, aiBrisca) {
         // Añadir puntos de brisca
         if (playerBrisca > 0) {
@@ -157,7 +161,7 @@ class BriscaGame {
         
         this.updateDisplay();
     }
-    
+
     updateExchangeButton() {
         const canExchange = this.gameLogic.canExchangeSeven(
             this.gameState.playerHand, 
@@ -174,11 +178,32 @@ class BriscaGame {
             this.uiManager.showMessage('Has intercambiado el 7 por la carta de triunfo');
         }
     }
-    
+
     endGame() {
-        this.gameState.endGame();
-        const result = this.gameState.getGameResult();
-        this.uiManager.showMessage(result.message);
+        this.gameState.completeRound();
+        const tournamentResult = this.roundsManager.getTournamentResult(
+            this.gameState.playerScore, 
+            this.gameState.aiScore
+        );
+        
+        if (tournamentResult.canContinue) {
+            this.roundsManager.advanceRound();
+            this.uiManager.showRoundResult(tournamentResult, true);
+        } else {
+            if (tournamentResult.type === 'round_lose' || tournamentResult.type === 'round_lose_with_target') {
+                this.roundsManager.loseRound();
+            }
+            this.uiManager.showRoundResult(tournamentResult, false);
+        }
+    }
+
+    startNextRound() {
+        this.startNewGame();
+    }
+
+    resetTournament() {
+        this.roundsManager.resetTournament();
+        this.uiManager.showStartScreen();
     }
     
     hideMessage() {
@@ -186,6 +211,9 @@ class BriscaGame {
         
         if (this.gameState.gamePhase === 'finished') {
             this.uiManager.showStartScreen();
+        } else if (this.gameState.gamePhase === 'round_complete') {
+            // Stay in game screen, waiting for next round or tournament reset
+            return;
         } else if (this.gameState.currentTurn === 'ai' && !this.gameState.playedCards.ai) {
             setTimeout(() => {
                 this.aiPlayCard();

@@ -11,7 +11,7 @@ class GameState {
         this.aiScore = 0;
         this.currentTurn = 'player';
         this.playedCards = { player: null, ai: null };
-        this.gamePhase = 'playing'; // 'playing' or 'finished'
+        this.gamePhase = 'playing'; // 'playing', 'finished', or 'round_complete'
         this.firstToPlay = 'player';
         this.playerHand = [];
         this.aiHand = [];
@@ -115,5 +115,10 @@ class GameState {
 
     endGame() {
         this.gamePhase = 'finished';
+    }
+
+    // New method for round completion
+    completeRound() {
+        this.gamePhase = 'round_complete';
     }
 }

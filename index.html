@@ -24,14 +24,21 @@
             </div>
             <h1>LA BRISCA DE LA ABUELA</h1>
             <p>Juego de cartas tradicional español</p>
-            <button id="start-game-btn" class="btn-primary">Comenzar Juego</button>
+            <button id="start-game-btn" class="btn-primary">Comenzar Torneo</button>
             <div class="rules">
-                <h3>Reglas básicas:</h3>
+                <h3>Reglas del Torneo:</h3>
                 <ul>
                     <li>Cada jugador tiene 5 cartas</li>
                     <li>Hay una carta inicial que marca el palo que manda</li>
                     <li>Valores: As(1)=11pts, 3=10pts, Rey(12)=4pts, Caballo(11)=3pts, Sota(10)=2pts</li>
-                    <li>Rey + Caballo del mismo palo = 20pts (40pts si es del palo que manda)</li>
+                    <li>Rey + Caballo del mismo palo = 15pts (25pts si es del palo que manda)</li>
+                    <li><strong>Sistema de Rounds:</strong></li>
+                    <li>Round 1: 60 puntos para avanzar</li>
+                    <li>Round 2: 80 puntos para avanzar</li>
+                    <li>Round 3: 120 puntos para avanzar</li>
+                    <li>Round 4: 180 puntos para avanzar</li>
+                    <li>Round 5: 200 puntos para ganar el torneo</li>
+                    <li><strong>Debes GANAR y alcanzar el objetivo para avanzar</strong></li>
                 </ul>
             </div>
         </div>
@@ -52,6 +59,16 @@
                         <div class="ai-score">
                             <span class="score-label">IA</span>
                             <span class="score-value" id="ai-score">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Información de rondas -->
+                <div class="round-section">
+                    <div id="round-info" class="round-info">
+                        <div class="round-display">
+                            <span id="current-round" class="round-number">Round 1/5</span>
+                            <span id="round-target" class="round-target">Objetivo: 60 pts</span>
                         </div>
                     </div>
                 </div>
@@ -124,6 +141,8 @@
             <div class="message-content">
                 <p id="message-text"></p>
                 <button id="continue-btn" class="btn-primary">Continuar</button>
+                <button id="next-round-btn" class="btn-primary" style="display: none;">Siguiente Round</button>
+                <button id="reset-tournament-btn" class="btn-secondary" style="display: none;">Reiniciar Torneo</button>
             </div>
         </div>
     </div>
@@ -133,6 +152,7 @@
     <script src="scripts/UIManager.js"></script>
     <script src="scripts/AIPlayer.js"></script>
     <script src="scripts/GameState.js"></script>
+    <script src="scripts/RoundsManager.js"></script>
     <script src="scripts/Main.js"></script>
 </body>
 </html>

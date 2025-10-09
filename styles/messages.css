@@ -1,0 +1,37 @@
+/**
+ * Messages - Game messages and modal dialogs
+ */
+
+.game-message {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.message-content {
+    background: rgba(44, 85, 48, 0.95);
+    padding: var(--spacing-xxl);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: var(--shadow-xl);
+    border: 2px solid var(--accent-gold);
+    max-width: 500px;
+}
+
+.message-content p {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-lg);
+    color: var(--white);
+    line-height: 1.4;
+}
+
+.message-content button {
+    margin: var(--spacing-xs) var(--spacing-sm);
+}

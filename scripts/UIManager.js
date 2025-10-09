@@ -16,6 +16,8 @@ class UIManager {
         this.newGameBtn = document.getElementById('new-game-btn');
         this.exchangeBtn = document.getElementById('exchange-btn');
         this.continueBtn = document.getElementById('continue-btn');
+        this.nextRoundBtn = document.getElementById('next-round-btn');
+        this.resetTournamentBtn = document.getElementById('reset-tournament-btn');
         
         // Elementos del juego
         this.playerHandEl = document.getElementById('player-hand');
@@ -29,6 +31,11 @@ class UIManager {
         this.aiPlayedCardEl = document.getElementById('ai-played-card');
         this.gameMessageEl = document.getElementById('game-message');
         this.messageTextEl = document.getElementById('message-text');
+        
+        // Round elements
+        this.roundInfoEl = document.getElementById('round-info');
+        this.currentRoundEl = document.getElementById('current-round');
+        this.roundTargetEl = document.getElementById('round-target');
     }
 
     showStartScreen() {
@@ -124,6 +131,13 @@ class UIManager {
         }
     }
 
+    updateRoundInfo(tournamentStatus) {
+        if (this.currentRoundEl && this.roundTargetEl) {
+            this.currentRoundEl.textContent = `Round ${tournamentStatus.currentRound}/${tournamentStatus.maxRounds}`;
+            this.roundTargetEl.textContent = `Objetivo: ${tournamentStatus.currentTarget} pts`;
+        }
+    }
+
     updateExchangeButton(canExchange) {
         this.exchangeBtn.disabled = !canExchange;
     }
@@ -131,6 +145,30 @@ class UIManager {
     showMessage(text) {
         this.messageTextEl.textContent = text;
         this.gameMessageEl.classList.remove('hidden');
+        // Hide round-specific buttons
+        if (this.nextRoundBtn) this.nextRoundBtn.style.display = 'none';
+        if (this.resetTournamentBtn) this.resetTournamentBtn.style.display = 'none';
+        this.continueBtn.style.display = 'block';
+    }
+
+    showRoundResult(result, canAdvance) {
+        this.messageTextEl.textContent = result.message;
+        this.gameMessageEl.classList.remove('hidden');
+        
+        // Hide continue button
+        this.continueBtn.style.display = 'none';
+        
+        if (canAdvance) {
+            // Show next round button
+            if (this.nextRoundBtn) {
+                this.nextRoundBtn.style.display = 'block';
+            }
+        } else {
+            // Show reset tournament button
+            if (this.resetTournamentBtn) {
+                this.resetTournamentBtn.style.display = 'block';
+            }
+        }
     }
     
     hideMessage() {
@@ -142,5 +180,13 @@ class UIManager {
         this.newGameBtn.addEventListener('click', callbacks.onNewGame);
         this.exchangeBtn.addEventListener('click', callbacks.onExchangeSeven);
         this.continueBtn.addEventListener('click', callbacks.onContinue);
+        
+        if (this.nextRoundBtn && callbacks.onNextRound) {
+            this.nextRoundBtn.addEventListener('click', callbacks.onNextRound);
+        }
+        
+        if (this.resetTournamentBtn && callbacks.onResetTournament) {
+            this.resetTournamentBtn.addEventListener('click', callbacks.onResetTournament);
+        }
     }
 }

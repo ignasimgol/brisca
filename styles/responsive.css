@@ -1,0 +1,136 @@
+/**
+ * Responsive design - Media queries and mobile adaptations
+ */
+
+/* Tablet styles */
+@media (max-width: 1024px) {
+    .game-layout {
+        flex-direction: column;
+        padding: var(--spacing-sm);
+    }
+    
+    .score-container {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: var(--spacing-md);
+    }
+    
+    .score-section {
+        flex: 1;
+    }
+    
+    .score-section h3 {
+        font-size: var(--font-size-3xl);
+        margin-bottom: var(--spacing-md);
+    }
+    
+    .score-display {
+        flex-direction: row;
+        gap: var(--spacing-lg);
+        justify-content: center;
+    }
+    
+    .round-section {
+        flex: 1;
+        margin: 0 var(--spacing-lg);
+    }
+    
+    .game-controls {
+        flex-direction: row;
+        align-items: center;
+        margin-top: 0;
+        gap: var(--spacing-sm);
+    }
+    
+    .game-controls .btn-secondary {
+        width: auto;
+        padding: var(--spacing-xs) 12px;
+        font-size: var(--font-size-sm);
+    }
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+    .table-center {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        gap: var(--spacing-lg);
+    }
+    
+    .card {
+        width: 60px;
+        height: 90px;
+    }
+    
+    .card-slot {
+        width: 60px;
+        height: 90px;
+    }
+    
+    .hand {
+        gap: var(--spacing-xs);
+    }
+    
+    .score-value {
+        font-size: var(--font-size-4xl);
+    }
+    
+    .round-display {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    
+    .start-container h1 {
+        font-size: var(--font-size-4xl);
+    }
+    
+    .start-container {
+        padding: var(--spacing-lg);
+    }
+    
+    .message-content {
+        padding: var(--spacing-lg);
+        margin: var(--spacing-lg);
+    }
+    
+    .message-content p {
+        font-size: var(--font-size-lg);
+    }
+}
+
+/* Small mobile styles */
+@media (max-width: 480px) {
+    .game-layout {
+        padding: var(--spacing-xs);
+        gap: var(--spacing-xs);
+    }
+    
+    .score-container {
+        padding: var(--spacing-sm);
+    }
+    
+    .game-content {
+        padding: var(--spacing-sm);
+    }
+    
+    .card {
+        width: 50px;
+        height: 75px;
+    }
+    
+    .card-slot {
+        width: 50px;
+        height: 75px;
+    }
+    
+    .intro-card {
+        width: 45px;
+        height: 67px;
+    }
+    
+    .start-container h1 {
+        font-size: var(--font-size-3xl);
+    }
+}
